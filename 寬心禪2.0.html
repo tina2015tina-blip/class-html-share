@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>寬心禪 2.0 初一級 ─ 核心見解與修習指南</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap');
+
+    :root {
+      --ink: #1a1410;
+      --ink-light: #3d3028;
+      --warm-white: #faf7f2;
+      --parchment: #f2ece0;
+      --parchment-dark: #e8dfc9;
+      --lotus: #b5867a;
+      --lotus-light: #d4a899;
+      --jade: #4a7c6f;
+      --jade-light: #6b9e91;
+      --gold: #c9a84c;
+      --gold-light: #e2c87a;
+      --mist: #8fa6b0;
+      --mist-light: #b8ccd3;
+      --shadow-sm: 0 2px 12px rgba(60,40,20,0.08);
+      --shadow-md: 0 6px 30px rgba(60,40,20,0.13);
+      --shadow-lg: 0 16px 60px rgba(60,40,20,0.16);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Serif TC', 'Noto Sans TC', serif;
+      background: var(--warm-white);
+      color: var(--ink);
+      line-height: 1.9;
+      font-size: 16px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background: linear-gradient(160deg, #1a1a2e 0%, #2d2233 35%, #1e3a3a 70%, #0f2a1a 100%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 30%, rgba(201,168,76,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(74,124,111,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 30% 40% at 80% 20%, rgba(181,134,122,0.14) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Floating circles */
+    .hero-circles {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.15);
+      animation: pulse-circle 8s ease-in-out infinite;
+    }
+    .circle:nth-child(1) { width: 300px; height: 300px; top: 10%; left: 5%; animation-delay: 0s; }
+    .circle:nth-child(2) { width: 180px; height: 180px; top: 60%; right: 8%; animation-delay: 2s; }
+    .circle:nth-child(3) { width: 80px; height: 80px; bottom: 15%; left: 30%; animation-delay: 4s; border-color: rgba(74,124,111,0.2); }
+    .circle:nth-child(4) { width: 220px; height: 220px; top: 30%; right: 20%; animation-delay: 3s; border-color: rgba(181,134,122,0.12); }
+
+    @keyframes pulse-circle {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .hero-content { position: relative; z-index: 2; padding: 2rem; max-width: 760px; }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      color: var(--gold-light);
+      border: 1px solid rgba(201,168,76,0.4);
+      padding: 0.4rem 1.2rem;
+      border-radius: 2rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(4px);
+      background: rgba(201,168,76,0.08);
+    }
+
+    .hero-zh {
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.12em;
+      line-height: 1.2;
+      margin-bottom: 0.4rem;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      color: var(--gold-light);
+      letter-spacing: 0.18em;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+    .hero-divider span { display: block; height: 1px; width: 80px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .hero-divider i { color: var(--gold); font-size: 0.6rem; }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      line-height: 2;
+      font-weight: 300;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .meta-item {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.1em;
+    }
+    .meta-item strong { color: var(--gold-light); font-weight: 500; }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      animation: bounce 2.5s ease-in-out infinite;
+    }
+    .scroll-hint span { font-family: 'Noto Sans TC', sans-serif; font-size: 0.7rem; letter-spacing: 0.2em; color: rgba(255,255,255,0.35); }
+    .scroll-arrow { width: 20px; height: 20px; border-right: 1px solid rgba(255,255,255,0.3); border-bottom: 1px solid rgba(255,255,255,0.3); transform: rotate(45deg); }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+    /* ── LAYOUT ── */
+    .page { max-width: 900px; margin: 0 auto; padding: 5rem 2rem; }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .section-icon {
+      flex-shrink: 0;
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+    }
+    .section-title-group {}
+    .section-label {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+    .section-title {
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      line-height: 1.3;
+    }
+
+    /* ── EXECUTIVE SUMMARY ── */
+    .summary-section {
+      background: linear-gradient(135deg, #1e3a3a 0%, #2d3a2a 100%);
+      padding: 5rem 0;
+    }
+    .summary-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(74,124,111,0.3);
+      border-radius: 20px;
+      padding: 3rem;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+    .summary-card::before {
+      content: '禪';
+      position: absolute;
+      right: -1rem;
+      top: -2rem;
+      font-size: 12rem;
+      font-weight: 700;
+      color: rgba(74,124,111,0.08);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .summary-card .section-label { color: var(--jade-light); }
+    .summary-card .section-title { color: #fff; margin-bottom: 1.5rem; }
+    .summary-text {
+      color: rgba(255,255,255,0.78);
+      font-size: 1.05rem;
+      line-height: 2.1;
+      font-weight: 300;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── PHILOSOPHY ── */
+    .philosophy-section { padding: 5rem 0; background: var(--warm-white); }
+    .philosophy-section .section-icon { background: rgba(201,168,76,0.12); }
+    .philosophy-section .section-label { color: var(--gold); }
+    .philosophy-section .section-title { color: var(--ink); }
+
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    @media(max-width:640px){ .philosophy-grid{ grid-template-columns:1fr; } }
+
+    .philo-card {
+      background: var(--parchment);
+      border-radius: 16px;
+      padding: 2rem;
+      border-left: 3px solid var(--gold);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .philo-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .philo-card:nth-child(3) { border-left-color: var(--jade); }
+    .philo-card:nth-child(4) { border-left-color: var(--lotus); }
+    .philo-card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .philo-card-title .tag {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 0.68rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+    .tag-gold { background: rgba(201,168,76,0.15); color: var(--gold); }
+    .tag-jade { background: rgba(74,124,111,0.12); color: var(--jade); }
+    .tag-lotus { background: rgba(181,134,122,0.15); color: var(--lotus); }
+    .philo-card p { font-size: 0.95rem; color: var(--ink-light); line-height: 2; }
+
+    .highlight-box {
+      margin-top: 2rem;
+      background: linear-gradient(135deg, rgba(74,124,111,0.08), rgba(201,168,76,0.06));
+      border: 1px solid rgba(74,124,111,0.2);
+      border-radius: 16px;
+      padding: 2rem 2.5rem;
+    }
+    .highlight-box p { font-size: 1rem; color: var(--ink-light); line-height: 2.1; }
+    .highlight-box strong { color: var(--jade); }
+
+    /* ── METHODS ── */
+    .methods-section {
+      background: linear-gradient(160deg, #f7f3ec 0%, #eee8d5 100%);
+      padding: 5rem 0;
+    }
+    .methods-section .section-icon { background: rgba(74,124,111,0.12); }
+    .methods-section .section-label { color: var(--jade); }
+
+    .method-step {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      align-items: flex-start;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .step-num.jade { background: linear-gradient(135deg, var(--jade), var(--jade-light)); }
+    .step-num.gold { background: linear-gradient(135deg, #b8880a, var(--gold)); }
+    .step-num.lotus { background: linear-gradient(135deg, #9a5e54, var(--lotus-light)); }
+    .step-connector {
+      width: 2px;
+      background: linear-gradient(to bottom, var(--jade-light), transparent);
+      margin: 0 23px;
+      height: 24px;
+      margin-bottom: -12px;
+      margin-top: -4px;
+    }
+
+    .step-body { flex: 1; padding-top: 0.4rem; }
+    .step-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+    .step-subtitle {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 0.78rem;
+      color: var(--jade);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.8rem;
+    }
+    .step-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-card p { font-size: 0.95rem; color: var(--ink-light); line-height: 2; }
+    .step-card ul { padding-left: 1.2rem; }
+    .step-card li {
+      font-size: 0.95rem;
+      color: var(--ink-light);
+      line-height: 1.9;
+      margin-bottom: 0.3rem;
+    }
+    .step-card li::marker { color: var(--jade); }
+    .step-card .em { color: var(--jade); font-weight: 600; }
+
+    /* ── CHALLENGES ── */
+    .challenges-section { padding: 5rem 0; background: var(--warm-white); }
+    .challenges-section .section-icon { background: rgba(181,134,122,0.12); }
+    .challenges-section .section-label { color: var(--lotus); }
+
+    .challenge-table-wrapper {
+      overflow-x: auto;
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 3rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 0.93rem;
+    }
+    thead tr {
+      background: linear-gradient(90deg, #2d2233, #1e3a3a);
+    }
+    thead th {
+      padding: 1.1rem 1.5rem;
+      text-align: left;
+      color: rgba(255,255,255,0.88);
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+    }
+    tbody tr { border-bottom: 1px solid var(--parchment-dark); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:nth-child(even) { background: var(--parchment); }
+    tbody td {
+      padding: 1.1rem 1.5rem;
+      color: var(--ink-light);
+      line-height: 1.8;
+      vertical-align: top;
+    }
+    .td-type {
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      border-left: 3px solid var(--lotus);
+      padding-left: 1.2rem;
+    }
+
+    .sensations-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .sensations-title::before {
+      content: '';
+      display: block;
+      width: 4px; height: 20px;
+      background: linear-gradient(to bottom, var(--lotus), var(--lotus-light));
+      border-radius: 2px;
+    }
+
+    .sensations-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    @media(max-width:700px){ .sensations-grid{ grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:400px){ .sensations-grid{ grid-template-columns: 1fr; } }
+
+    .sensation-card {
+      background: var(--parchment);
+      border-radius: 14px;
+      padding: 1.2rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: default;
+    }
+    .sensation-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .sensation-num {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 0.68rem;
+      color: var(--lotus);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.4rem;
+    }
+    .sensation-zh {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+    .sensation-desc {
+      font-size: 0.78rem;
+      color: var(--ink-light);
+      line-height: 1.7;
+    }
+
+    /* ── PRACTICE ── */
+    .practice-section {
+      background: linear-gradient(160deg, #1e2e3a 0%, #1a2d28 100%);
+      padding: 5rem 0;
+    }
+    .practice-section .section-label { color: var(--mist-light); }
+    .practice-section .section-title { color: #fff; }
+    .practice-section .section-icon { background: rgba(143,166,176,0.15); }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    @media(max-width:640px){ .practice-grid{ grid-template-columns:1fr; } }
+
+    .practice-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 1.8rem;
+      backdrop-filter: blur(8px);
+      transition: background 0.3s;
+    }
+    .practice-card:hover { background: rgba(255,255,255,0.1); }
+    .practice-card-title {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+    .practice-card-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .practice-card ul { list-style: none; padding: 0; }
+    .practice-card li {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.68);
+      padding: 0.45rem 0;
+      padding-left: 1.2rem;
+      position: relative;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      line-height: 1.8;
+    }
+    .practice-card li:last-child { border-bottom: none; }
+    .practice-card li::before {
+      content: '·';
+      position: absolute;
+      left: 0;
+      color: var(--mist-light);
+    }
+
+    .time-card {
+      grid-column: 1 / -1;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .time-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .time-num {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .time-label {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.12em;
+    }
+    .time-divider { width: 1px; height: 40px; background: rgba(255,255,255,0.12); }
+
+    /* ── QUOTES ── */
+    .quotes-section { padding: 5rem 0; background: var(--warm-white); }
+    .quotes-section .section-icon { background: rgba(74,124,111,0.1); }
+    .quotes-section .section-label { color: var(--jade); }
+
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    @media(max-width:640px){ .quotes-grid{ grid-template-columns:1fr; } }
+
+    .quote-card {
+      background: var(--parchment);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .quote-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .quote-card::before {
+      content: '\275D';
+      position: absolute;
+      top: -0.5rem;
+      left: 1rem;
+      font-size: 5rem;
+      color: rgba(74,124,111,0.1);
+      font-family: Georgia, serif;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .quote-card:nth-child(even)::before { color: rgba(201,168,76,0.1); }
+    .quote-text {
+      font-size: 1rem;
+      color: var(--ink);
+      line-height: 2.1;
+      font-weight: 500;
+      position: relative;
+      z-index: 1;
+    }
+    .quote-bar {
+      display: block;
+      width: 30px; height: 2px;
+      background: var(--jade);
+      margin-top: 1.2rem;
+    }
+    .quote-card:nth-child(even) .quote-bar { background: var(--gold); }
+
+    /* ── FEATURED QUOTE ── */
+    .featured-quote {
+      background: linear-gradient(135deg, #1a1a2e 0%, #2d2233 50%, #1e3a3a 100%);
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+    .featured-quote blockquote {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .featured-quote p {
+      font-size: clamp(1.2rem, 3vw, 1.65rem);
+      color: rgba(255,255,255,0.9);
+      font-weight: 300;
+      line-height: 2.2;
+      letter-spacing: 0.05em;
+    }
+    .featured-quote cite {
+      display: block;
+      margin-top: 2rem;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      letter-spacing: 0.2em;
+      font-style: normal;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0f1a1a;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .footer-logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.8rem;
+    }
+    .footer-meta {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.12em;
+      line-height: 2;
+    }
+
+    /* ── UTILITIES ── */
+    .gem { display: inline-block; width: 6px; height: 6px; border-radius: 50%; vertical-align: middle; }
+    .gem-gold { background: var(--gold); }
+    .gem-jade { background: var(--jade-light); }
+    .gem-lotus { background: var(--lotus); }
+
+    /* Divider line */
+    .ornamental-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 0 auto 3rem;
+    }
+    .ornamental-divider::before,
+    .ornamental-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--parchment-dark), transparent);
+    }
+    .ornamental-divider span {
+      font-size: 0.9rem;
+      color: var(--gold);
+      letter-spacing: 0.3em;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════╗ -->
+<!--              HERO                 -->
+<!-- ╚══════════════════════════════════╝ -->
+<section class="hero">
+  <div class="hero-circles">
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">道家人文協會　∙　紫嚴導師</div>
+    <div class="hero-zh">寬心禪 2.0</div>
+    <div class="hero-sub">初一級｜核心見解與修習指南</div>
+    <div class="hero-divider">
+      <span></span>
+      <i class="gem gem-gold"></i>
+      <span></span>
+    </div>
+    <p class="hero-desc">
+      學會「坐在觀眾席」，<br/>
+      不再受困於內心的頭腦劇場。<br/>
+      將靜坐轉化為一場自我修復的靈魂功課。
+    </p>
+    <div class="hero-meta">
+      <span class="meta-item">授課日期：<strong>2026 年 4 月 10 日</strong></span>
+      <span class="meta-item">導師：<strong>紫嚴導師</strong></span>
+      <span class="meta-item">課程等級：<strong>初一級</strong></span>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>向下探索</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════╗ -->
+<!--         EXECUTIVE SUMMARY         -->
+<!-- ╚══════════════════════════════════╝ -->
+<section class="summary-section">
+  <div class="page">
+    <div class="summary-card">
+      <div class="section-label">EXECUTIVE SUMMARY</div>
+      <div class="section-title" style="color:#fff; margin-bottom:1.5rem;">執行摘要</div>
+      <p class="summary-text">
+        彙整紫嚴導師「寬心禪 2.0 初一級」2026年4月10日之核心課程內容。寬心禪由道家人文協會創會榮譽理事長紫嚴導師授課，其核心宗旨不在於追求絕對的寧靜或趕走雜念，而是在於學會「坐在觀眾席」，不再受困於內心的「頭腦劇場」。<br/><br/>
+        課程強調，內耗與靜不下來的狀態並非失敗，而是內心真實聲音試圖被看見的契機。透過具體的肢體覺察（如雙手、額頭）與呼吸法（鼻息法），修習者得以便安頓自我，將靜坐轉化為一場「自我修復的靈魂功課」。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════╗ -->
+<!--           PHILOSOPHY              -->
+<!-- ╚══════════════════════════════════╝ -->
+<section class="philosophy-section">
+  <div class="page">
+    <div class="section-header">
+      <div class="section-icon">☯</div>
+      <div class="section-title-group">
+        <div class="section-label" style="color:var(--gold);">CORE PHILOSOPHY</div>
+        <div class="section-title">核心哲學：重新定義「禪」與「靜」</div>
+      </div>
+    </div>
+
+    <div class="philosophy-grid">
+      <div class="philo-card">
+        <div class="philo-card-title">
+          非控制與非概念
+          <span class="tag tag-gold">核心觀點</span>
+        </div>
+        <p>禪並非一種想法或概念，它不控制任何事物，無關情緒，亦不迎合特定感覺。</p>
+      </div>
+      <div class="philo-card">
+        <div class="philo-card-title">
+          寬心的本質
+          <span class="tag tag-gold">核心觀點</span>
+        </div>
+        <p>寬心禪並非要求修習者放空或強迫平靜，而是透過「擴大心的空間」，讓煩惱與情緒有地方歇腳、呼吸。</p>
+      </div>
+      <div class="philo-card" style="border-left-color:var(--jade)">
+        <div class="philo-card-title">
+          入戲與觀眾席
+          <span class="tag tag-jade">關鍵隱喻</span>
+        </div>
+        <p>內耗嚴重的根源在於太容易進入心念紛飛的「劇場」中入戲。禪坐的目的是轉移至「觀眾席」，觀察念頭流動而不被其牽著走。</p>
+      </div>
+      <div class="philo-card" style="border-left-color:var(--lotus)">
+        <div class="philo-card-title">
+          靜不下來的正面意義
+          <span class="tag tag-lotus">重新詮釋</span>
+        </div>
+        <p>靜不下來並非失控，而是內心長久被壓抑的委屈與疑問開始說話——這代表修習者正處於更誠實地面對自己。</p>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:2rem;">
+      <p>如同湖泊風平浪靜後，<strong>雲影（真實）方能現形</strong>。靜不下來，正是覺察開始的地方。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════╗ -->
+<!--             METHODS               -->
+<!-- ╚══════════════════════════════════╝ -->
+<section class="methods-section">
+  <div class="page">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(74,124,111,0.12)">🌿</div>
+      <div class="section-title-group">
+        <div class="section-label" style="color:var(--jade);">PRACTICE METHODOLOGY</div>
+        <div class="section-title">修習方法論：從覺察到安住</div>
+      </div>
+    </div>
+
+    <div class="ornamental-divider"><span>✦</span></div>
+
+    <!-- Step 1 -->
+    <div class="method-step">
+      <div style="display:flex;flex-direction:column;align-items:center;">
+        <div class="step-num jade">一</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-title">觸覺覺知：雙手</div>
+        <div class="step-subtitle">TACTILE AWARENESS</div>
+        <div class="step-card">
+          <p>將覺知帶回最常使用卻最少被感受的雙手。練習「<span class="em">山頂觀雲</span>」，回到自己最柔軟的地方，將「此刻」轉化為真實的觸感而非概念。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="method-step">
+      <div style="display:flex;flex-direction:column;align-items:center;">
+        <div class="step-num gold">二</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-title">邊界感知：額頭與眉心</div>
+        <div class="step-subtitle">BOUNDARY PERCEPTION</div>
+        <div class="step-card">
+          <p>感受身體與空氣的界線。注意額頭正中央（眉心上方），將覺知停留在「<span class="em">最外層</span>」的接觸邊界，不往內走，也不往外想。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="method-step" style="margin-bottom:0">
+      <div style="display:flex;flex-direction:column;align-items:center;">
+        <div class="step-num lotus">三</div>
+      </div>
+      <div class="step-body">
+        <div class="step-title">核心法門：鼻息法（凝神此刻）</div>
+        <div class="step-subtitle">NASAL BREATH METHOD</div>
+        <div class="step-card">
+          <p style="margin-bottom:1rem;"><strong style="color:var(--jade);">觀察部位：</strong>鼻端、鼻腔或人中（上唇）</p>
+          <ul>
+            <li>觀察呼吸進出，如同「<span class="em">風吹簾動</span>」，不刻意調整或控制呼吸。</li>
+            <li><strong>心歸一法：</strong>像水聚在碗裡，不急不亂，不向過去回頭，不向未來探手。</li>
+            <li><strong>標籤法：</strong>若心浮動，可在心中輕聲默唸「入」、「出」。</li>
+            <li><strong>對待雜念：</strong>覺察雜念的存在但不跟隨，隨即回到呼吸，如同風吹湖面，不需趕風，只待水靜。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════╗ -->
+<!--            CHALLENGES             -->
+<!-- ╚══════════════════════════════════╝ -->
+<section class="challenges-section">
+  <div class="page">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(181,134,122,0.12)">⚡</div>
+      <div class="section-title-group">
+        <div class="section-label" style="color:var(--lotus);">CHALLENGES & RESPONSES</div>
+        <div class="section-title">實修中的挑戰與生理干擾</div>
+      </div>
+    </div>
+
+    <div class="ornamental-divider"><span>✦</span></div>
+
+    <!-- 3 challenges table -->
+    <div style="font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:1.2rem;display:flex;align-items:center;gap:.8rem;">
+      <span style="display:block;width:4px;height:20px;background:linear-gradient(to bottom,var(--lotus),var(--lotus-light));border-radius:2px;"></span>
+      三大心理挑戰
+    </div>
+    <div class="challenge-table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>挑戰類型</th>
+            <th>現象描述</th>
+            <th>本質意義</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-type">分心（散漫）</td>
+            <td>心如野馬奔向過去未來，想著待辦事項或情緒。</td>
+            <td>越想「不要想」，念頭越多；這是覺知的起點。</td>
+          </tr>
+          <tr>
+            <td class="td-type" style="border-left-color:var(--gold)">浮躁（緊繃）</td>
+            <td>身體坐著但心像被繩子勒住，呼吸淺、意念急。</td>
+            <td>這是內心仍想要繼續「掌控」的訊號。</td>
+          </tr>
+          <tr>
+            <td class="td-type" style="border-left-color:var(--jade)">昏沉（昏睡）</td>
+            <td>覺知滑落，眼皮沉重，思緒模糊如入濃霧。</td>
+            <td>非真正的靜，而是「心掉線了」，是睡意披上靜坐外衣。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 8 sensations -->
+    <div class="sensations-title">八種常見生理干擾</div>
+    <div class="sensations-grid">
+      <div class="sensation-card">
+        <div class="sensation-num">01</div>
+        <div class="sensation-zh">酸</div>
+        <div class="sensation-desc">氣血鬆動（老根遇雨）</div>
+      </div>
+      <div class="sensation-card">
+        <div class="sensation-num">02</div>
+        <div class="sensation-zh">麻</div>
+        <div class="sensation-desc">氣未暢通，堵塞處顯現</div>
+      </div>
+      <div class="sensation-card">
+        <div class="sensation-num">03</div>
+        <div class="sensation-zh">脹</div>
+        <div class="sensation-desc">內氣充盈但未能順開</div>
+      </div>
+      <div class="sensation-card">
+        <div class="sensation-num">04</div>
+        <div class="sensation-zh">痛</div>
+        <div class="sensation-desc">壓力釋放或執著對抗</div>
+      </div>
+      <div class="sensation-card">
+        <div class="sensation-num">05</div>
+        <div class="sensation-zh">刺</div>
+        <div class="sensation-desc">氣走細脈</div>
+      </div>
+      <div class="sensation-card">
+        <div class="sensation-num">06</div>
+        <div class="sensation-zh">癢</div>
+        <div class="sensation-desc">經絡活動</div>
+      </div>
+      <div class="sensation-card">
+        <div class="sensation-num">07</div>
+        <div class="sensation-zh">重</div>
+        <div class="sensation-desc">氣沉丹田未穩，意念浮動</div>
+      </div>
+      <div class="sensation-card">
+        <div class="sensation-num">08</div>
+        <div class="sensation-zh">冷熱</div>
+        <div class="sensation-desc">氣機轉化，陰陽互動</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════╗ -->
+<!--         HOME PRACTICE             -->
+<!-- ╚══════════════════════════════════╝ -->
+<section class="practice-section">
+  <div class="page">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(143,166,176,0.15)">🏠</div>
+      <div class="section-title-group">
+        <div class="section-label" style="color:var(--mist-light);">HOME PRACTICE GUIDELINES</div>
+        <div class="section-title" style="color:#fff;">居家練習規範</div>
+      </div>
+    </div>
+
+    <div class="practice-grid">
+      <div class="practice-card">
+        <div class="practice-card-title">
+          <div class="practice-card-icon" style="background:rgba(74,124,111,0.2);">🪑</div>
+          環境與姿勢
+        </div>
+        <ul>
+          <li>椅子靠牆，選擇無靠背的椅子</li>
+          <li>脊椎與後腦勺輕貼牆壁，確保姿勢端正</li>
+          <li>雙腳平放地面，雙手自然放在腿上</li>
+          <li>放鬆肩頸，舌抵上顎</li>
+        </ul>
+      </div>
+      <div class="practice-card">
+        <div class="practice-card-title">
+          <div class="practice-card-icon" style="background:rgba(181,134,122,0.2);">🌬</div>
+          執行細節
+        </div>
+        <ul>
+          <li>輕閉雙眼，凝神呼吸進出</li>
+          <li>心散時，溫柔地帶回呼吸</li>
+          <li>不強迫平靜，允許念頭流動</li>
+          <li>保持身體放鬆，自然而然</li>
+        </ul>
+      </div>
+      <div class="time-card">
+        <div class="time-item">
+          <div class="time-num">10</div>
+          <div class="time-label">建議最少分鐘</div>
+        </div>
+        <div class="time-divider"></div>
+        <div class="time-item">
+          <div class="time-num">15</div>
+          <div class="time-label">每日建議分鐘</div>
+        </div>
+        <div class="time-divider"></div>
+        <div class="time-item">
+          <div class="time-num">45</div>
+          <div class="time-label">單次上限分鐘</div>
+        </div>
+        <div style="flex:1;padding-left:1rem;">
+          <div style="font-family:'Noto Sans TC',sans-serif;font-size:0.78rem;color:rgba(255,255,255,0.45);letter-spacing:.08em;margin-bottom:.4rem;">時長建議</div>
+          <div style="font-size:.9rem;color:rgba(255,255,255,0.7);line-height:1.8;">每日練習 10–15 分鐘，單次練習最多不超過 45 分鐘，循序漸進建立穩定習慣。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════╗ -->
+<!--            FEATURED QUOTE         -->
+<!-- ╚══════════════════════════════════╝ -->
+<section class="featured-quote">
+  <blockquote>
+    <p>「坐下來，不為了安靜，<br/>而是遇見自己。」</p>
+    <cite>── 紫嚴導師</cite>
+  </blockquote>
+</section>
+
+<!-- ╔══════════════════════════════════╗ -->
+<!--               QUOTES              -->
+<!-- ╚══════════════════════════════════╝ -->
+<section class="quotes-section">
+  <div class="page">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(74,124,111,0.1)">✦</div>
+      <div class="section-title-group">
+        <div class="section-label" style="color:var(--jade);">KEY QUOTES</div>
+        <div class="section-title">關鍵語錄</div>
+      </div>
+    </div>
+
+    <div class="quotes-grid">
+      <div class="quote-card">
+        <div class="quote-text">「不是雜念太多，而是太容易『入戲』。」</div>
+        <span class="quote-bar"></span>
+      </div>
+      <div class="quote-card">
+        <div class="quote-text">「當心亂時，世界就像暴風；當心靜時，即使天陰，也能看見路。」</div>
+        <span class="quote-bar"></span>
+      </div>
+      <div class="quote-card">
+        <div class="quote-text">「寬心禪，不是要你放空、逃避或強迫自己平靜，而是學會放鬆執著、擴大心的空間。」</div>
+        <span class="quote-bar"></span>
+      </div>
+      <div class="quote-card">
+        <div class="quote-text">「一坐下，就是一次心靈回家。」</div>
+        <span class="quote-bar"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════╗ -->
+<!--               FOOTER              -->
+<!-- ╚══════════════════════════════════╝ -->
+<footer>
+  <div class="footer-logo">寬心禪 2.0</div>
+  <div class="footer-meta">
+    道家人文協會　∙　紫嚴導師<br/>
+    初一級課程　∙　2026 年 4 月 10 日<br/>
+    核心見解與修習指南
+  </div>
+</footer>
+
+</body>
+</html>
